@@ -1,0 +1,18 @@
+title = "gitleaks config"
+
+#vai ignorar essas pastas padrão do maven/gradle
+[allowlist]
+paths = [
+  "node_modules/",
+  "dist/",
+  "build/",
+  "coverage/",
+  "docs/",
+  "target/",     
+]
+
+# Exemplo de falso positivo (o git leaks vai ignorar essa credencial)  
+
+#regexes = [
+#  '''(?i)example_api_key_[0-9a-f]{16}'''
+#]

@@ -1,0 +1,47 @@
+services:
+  interpret-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: interpret-backend:0.0.1
+    container_name: interpret-backend
+    environment:
+      - DATABASE=${DATABASE}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - MAIL_HOST=${MAIL_HOST}
+      - MAIL_PORT=${MAIL_PORT}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - BFF_URL=${BFF_URL}
+      - FRONTEND_URL=${FRONTEND_URL}
+      - DATABASE_HOST=interpret-database
+      - DATABASE_PORT=${DATABASE_PORT}
+    ports:
+#      - "8081:8081" #DEV
+      - "8091:8081" #PROD MACKCLOUD 
+    restart: unless-stopped
+    networks:
+      - interpret-network
+
+  interpret-database:
+    image: postgres:15
+    container_name: interpret-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DATABASE}
+    ports:
+      - "8092:5432"
+    volumes:
+      - ./mount/data:/var/lib/postgresql/data
+      - ./mount/init:/docker-entrypoint-initdb.d
+    #      - ../backend/interpret/src/main/resources/db/migration:/docker-entrypoint-initdb.d
+    networks:
+      - interpret-network
+
+networks:
+  interpret-network:
+    name: interpret-network
+
